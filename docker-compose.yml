@@ -1,0 +1,13 @@
+services:
+  juice-shop:
+    image: bkimminich/juice-shop
+    ports:
+      - "3000:3000"
+
+  zap:
+    image: zaproxy/zap-stable
+    command: /bin/sh -c "sleep 20 && zap.sh -cmd -autorun /zap/wrk/zap.yml"
+    volumes:
+      - ./zap:/zap/wrk
+    depends_on:
+      - juice-shop
